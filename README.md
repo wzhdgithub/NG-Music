@@ -3,22 +3,30 @@
 <p align="center">支持本地音乐、酷狗音乐、网易云音乐与 QQ 音乐的 Android 音乐播放器。</p>
 
 <p align="center">
-  包名：<code>com.nangua.music</code> · 版本：<code>1.0.5 (1020042)</code> · Android 13+ · arm64-v8a
+  包名：<code>com.nangua.music</code> · 版本：<code>1.0.6 (1020043)</code> · Android 13+ · arm64-v8a
 </p>
 
 ## 下载
 
 - [GitHub Releases](https://github.com/wzhdgithub/NG-Music/releases)
 - [Gitee Releases](https://gitee.com/wzhsbwssg/NG-Music/releases)
-- 最新正式版 APK：[NG-Music.apk](https://github.com/wzhdgithub/NG-Music/releases/download/v1.0.5/NG-Music.apk)
+- 最新正式版 APK：[NG-Music.apk](https://github.com/wzhdgithub/NG-Music/releases/download/v1.0.6/NG-Music.apk)
 
-**NG Music 1.0.5 正式版 APK SHA-256**
+**NG Music 1.0.6 正式版 APK SHA-256**
 
 ```
-83dce1b5272a22996270dc3107a3f09bc98e7f66f85d2dfcadfedbc542dd3743
+376084487549c50087d2015e55da1387b1b44225f5945932f02248fa950e02a7
 ```
 
 > 本次为正式包名 `com.nangua.music`。由于 applicationId 已迁移，旧版 `btm.m.auraplayer` 不会被覆盖安装，原有账号、设置与本地缓存也不会自动迁移；新旧版本可同时存在。
+
+## 1.0.6 更新摘要
+
+- **ColorOS 17 锁屏歌词完善**：修复 Media3 对仅 extras 变化的 `lyricInfo` 元数据去重导致异步歌词无法到达平台 `android.media.MediaMetadata` 的问题；基础锁屏媒体卡可实时显示歌词。设置项更名为「ColorOS 锁屏歌词」，说明实际展示样式由系统决定，受系统策略限制的部分设备仅支持媒体卡片歌词，暂不支持完整沉浸式歌词页面。
+- **锁屏歌词状态清理**：无歌词、加载失败、关闭功能与切歌时正确替换/清理旧歌词，保留逐行、逐字、翻译与无歌词状态的完整 `lyricInfo` 协议适配能力。
+- **修复启动崩溃**：修复 ColorOS 17 冷启动 SplashScreen 退出动画在系统未提供图标 View 时触发的空指针，并处理 Activity 销毁/重建、动画取消与结束回调；保留原有启动过渡动画效果。
+- **保留播放稳定性修复**：保留 K1 全量 `Player.Listener` 转发修复以及后台/前台服务、媒体通知、进度与媒体控制稳定性；不新增 MediaSession，不修改系统 RUS 配置、不要求 Root/LSPosed。
+- 保留 1.0.5 的启动过渡动画、酷狗账号页与 VIP 福利页 UI 重构等功能。
 
 ## 1.0.5 更新摘要
 
