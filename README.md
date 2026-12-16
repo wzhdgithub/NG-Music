@@ -3,33 +3,37 @@
 <p align="center">支持本地音乐、酷狗音乐、网易云音乐与 QQ 音乐的 Android 音乐播放器。</p>
 
 <p align="center">
-  包名：<code>com.nangua.music</code> · 版本：<code>1.0.4 (1020041)</code> · Android 13+ · arm64-v8a
+  包名：<code>com.nangua.music</code> · 版本：<code>1.0.5 (1020042)</code> · Android 13+ · arm64-v8a
 </p>
 
 ## 下载
 
 - [GitHub Releases](https://github.com/wzhdgithub/NG-Music/releases)
 - [Gitee Releases](https://gitee.com/wzhsbwssg/NG-Music/releases)
-- 最新正式版 APK：[NG-Music.apk](https://github.com/wzhdgithub/NG-Music/releases/download/v1.0.4/NG-Music.apk)
+- 最新正式版 APK：[NG-Music.apk](https://github.com/wzhdgithub/NG-Music/releases/download/v1.0.5/NG-Music.apk)
 
-**NG Music 1.0.4 正式版 APK SHA-256**
+**NG Music 1.0.5 正式版 APK SHA-256**
 
 ```
-0d5b96d8de12fa1d55a6c85e8338a69f1868fb0bd227e6eb5eeb765ac384ded9
+83dce1b5272a22996270dc3107a3f09bc98e7f66f85d2dfcadfedbc542dd3743
 ```
 
 > 本次为正式包名 `com.nangua.music`。由于 applicationId 已迁移，旧版 `btm.m.auraplayer` 不会被覆盖安装，原有账号、设置与本地缓存也不会自动迁移；新旧版本可同时存在。
 
+## 1.0.5 更新摘要
+
+- **启动过渡动画优化**：统一 SplashScreen 与应用表面色，冷启动等待首页就绪后退出，图标轻微缩放淡出；首页内容、底部导航与迷你播放器分阶段淡入位移，避免 Splash 退出后的黑白屏断层与布局跳动。
+- **酷狗账号页 UI 重构**：固定顶部导航只保留单一「酷狗账号」标题与返回图标；重做账号主卡片，区分概念版 VIP 与畅听 VIP 标识和有效期；会员、音质权益分栏展示；新增会员福利入口卡片；账号管理按添加、保存账号、切换、删除、退出登录分层，删除与退出均提供确认。
+- **酷狗 VIP 福利页 UI 重构**：固定顶部导航与独立滚动内容，修复滚动时标题与卡片重叠；重做会员身份卡片、每日畅听 VIP、升级概念版奖励、听歌奖励、自动领取每日 VIP 与最近领取记录；所有领取状态与按钮均由真实业务状态驱动，不伪造领取结果、进度或记录。
+- **布局与适配**：统一 Miuix + 液态玻璃视觉语言，兼容浅色/深色主题、大字体、手势与三键导航及小屏设备；页面底部为迷你播放器、搜索入口和系统导航栏预留安全空间。
+- 保留 1.0.4 的播放服务生命周期恢复、播放地址过期重解析、Gitee 更新源、ColorOS 风格 OOBE、酷狗与歌单排序修复等功能。
+
 ## 1.0.4 更新摘要
 
-- **播放服务生命周期恢复**：`MediaController` 断开后自动重建连接（有限重试 + 退避，避免无限循环/保活）；连接期间播放、暂停、切歌、进度与队列命令会排队并在连接恢复后执行。
-- **真实状态回写 UI**：连接断开时清除虚假播放/缓冲/码率状态；重连后从 `PlaybackService` 重新同步当前歌曲、队列、进度与播放状态，修复“封面正常但进度 0:00、按钮显示暂停却无法控制、码率 0 kb/s”。
-- **持久化状态修复**：保存队列时保留酷狗稳定身份参数 `albumId` / `audioId` 与 `quality` / `manual`，不持久化已解析的过期 CDN 地址；兼容修复旧版本丢失参数的已保存队列。
-- **播放地址过期重解析**：酷狗、网易云、QQ 音乐在播放源失效/网络错误时清除对应 URL 缓存并按稳定身份重新解析一次，保留队列与进度，不支持的场景明确提示。
-- **恢复语义**：暂停状态恢复后保持暂停；服务重建后恢复歌曲、队列、模式与进度并同步真实状态，不自动播放，需用户手动继续。
-- **结构化生命周期日志**：记录服务创建/销毁/绑定、播放器初始化/释放/错误、MediaSession 连接与状态、URL 解析/刷新、Activity 恢复同步、命令执行与恢复失败；敏感字段与私有播放地址自动脱敏。
-- **应用内更新**：默认自动 Gitee 优先、失败回退 GitHub；可在「设置 → 软件更新 → 更新源」切换自动 / Gitee / GitHub。
-- 保留网易云音乐、QQ 音乐、本地音乐、播放队列、歌词、桌面小部件等原有功能。
+- 修复播放服务生命周期恢复：`MediaController` 断线自动重建，连接期间控制命令排队，重连后同步真实状态。
+- 修复酷狗恢复地址丢失 `albumId` / `audioId` 的问题；酷狗/网易云/QQ 播放地址过期后按稳定身份重新解析。
+- 新增结构化生命周期日志（敏感信息与私有播放地址脱敏）。
+- 应用内更新默认自动 Gitee 优先、失败回退 GitHub；支持自动 / Gitee / GitHub 切换。
 
 ## 主要功能
 
