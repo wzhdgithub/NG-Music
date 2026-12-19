@@ -3,22 +3,42 @@
 <p align="center">支持本地音乐、酷狗音乐、网易云音乐与 QQ 音乐的 Android 音乐播放器。</p>
 
 <p align="center">
-  包名：<code>com.nangua.music</code> · 版本：<code>1.0.6 (1020043)</code> · Android 13+ · arm64-v8a
+  包名：<code>com.nangua.music</code> · 版本：<code>1.0.7 (1020044)</code> · Android 13+ · arm64-v8a
 </p>
 
 ## 下载
 
 - [GitHub Releases](https://github.com/wzhdgithub/NG-Music/releases)
 - [Gitee Releases](https://gitee.com/wzhsbwssg/NG-Music/releases)
-- 最新正式版 APK：[NG-Music.apk](https://github.com/wzhdgithub/NG-Music/releases/download/v1.0.6/NG-Music.apk)
+- 最新正式版 APK：[NG-Music.apk](https://github.com/wzhdgithub/NG-Music/releases/download/v1.0.7/NG-Music.apk)
 
-**NG Music 1.0.6 正式版 APK SHA-256**
+**NG Music 1.0.7 正式版 APK SHA-256**
 
 ```
-376084487549c50087d2015e55da1387b1b44225f5945932f02248fa950e02a7
+1a3f1363d628e4a430b99e68603c9e998f8e3f9c6f160f2bba62af0f65bc8c07
 ```
 
 > 本次为正式包名 `com.nangua.music`。由于 applicationId 已迁移，旧版 `btm.m.auraplayer` 不会被覆盖安装，原有账号、设置与本地缓存也不会自动迁移；新旧版本可同时存在。
+
+## 1.0.7 更新摘要
+
+- **酷狗 VIP 福利与领取稳定性**：重构每日畅听 VIP 领取为共享领取服务，统一账号快照校验、互斥防重复、服务端领取记录确认与待确认/受限状态处理；领取结果以服务端记录为准，登录失效、安全验证、服务器不可用等情况分别提示；完善自动领取与听歌奖励状态同步，福利页状态与进度始终来自真实业务数据。
+- **多音源播放链路修复**：
+  - **酷狗音乐**：修正搜索、榜单、歌单与用户曲目的 `MixSongID` / `album_audio_id` 映射；播放地址解析按完整身份参数及权限/音质档位回退，准确区分需要会员、无播放地址、解析失败等结果。
+  - **QQ 音乐**：完善 `authst`、`media_mid`、`vkey` 等参数获取与直链解析，按错误码区分登录失效、会员/购买权限、无播放地址、音质不可用与来源异常。
+  - **网易云 / 多源**：统一 URL 过期重解析、结构化错误分类、来源与账号隔离缓存键、过期请求隔离及移动网络音质回退，避免旧请求覆盖新曲目或跨来源缓存串用。
+- **后台播放与恢复稳定性**：
+  - 自动切歌到不可播放曲目（如 QQ 音乐无权限/需购买歌曲）时，后台自动跳过不可播放项（最多连续跳过 2 首）并继续播放；手动选择不可播放曲目时仍明确提示错误。
+  - 错误恢复策略下沉到播放服务：UI 控制器不在时由 Service 独立处理 URL 重试、自动跳过或暂停，后台与最近任务移除场景不再无提示停在错误状态。
+  - 优化 `onTaskRemoved` 的播放进行中判定，覆盖缓冲中与临时音频焦点抑制；保持暂停后及时停止服务，不引入无限唤醒锁、后台常驻重启循环或高频轮询。
+  - 新增统一播放诊断日志：时间戳、音源、歌曲 ID、Activity/Service 生命周期、前台服务状态、MediaSession 状态、Player.STATE、isPlaying、playWhenReady、playbackSuppressionReason、音频焦点状态、真实音频输出/播放推进/欠载、系统媒体流音量与静音、playerError、播放任务标识；敏感凭证与 URL 保持脱敏。
+  - 修复播放地址刷新使用陈旧当前曲目判断导致刷新被跳过的问题；补全 Activity 生命周期日志与 UI/Service 附着状态，优化冷启动恢复后的状态一致性与单播放器约束。
+- **应用内更新与双源**：更新检查默认 Gitee 优先、失败自动回退 GitHub，支持自动 / Gitee / GitHub 三档切换；增强 APK 资产选择与 SHA-256 解析，兼容 Gitee 发行版缺少摘要时从公告解析校验值。
+- **启动与 OOBE 兼容性**：OOBE 材质视频播放器由 GLES 3 回退为 GLES 2 兼容实现，修复部分设备启动预览黑屏或初始化失败；内置 Noto Sans CJK / Symbols 字体子集与许可说明，完善启动过渡与 OOBE 排版。
+- **其他修复**：歌曲排序与来源能力校验、歌曲详情/制作信息空值保护、歌单多选与歌曲操作面板细节、云分页请求隔离、英文/日文文案补全等。
+
+> 保留 1.0.6 的 ColorOS 17 锁屏歌词、启动崩溃修复、1.0.5 启动过渡动画与酷狗账号/VIP 福利页 UI 重构等功能。
+> 正式包名 `com.nangua.music`；旧版 `btm.m.auraplayer` 不会被覆盖安装，原有数据不会自动迁移，新旧应用可同时存在。
 
 ## 1.0.6 更新摘要
 
